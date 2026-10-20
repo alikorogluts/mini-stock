@@ -1,41 +1,27 @@
+@{ var controller = ViewContext.RouteData.Values["controller"].ToString(); }
 <!DOCTYPE html>
-<html>
+<html lang="tr">
 <head>
-<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@ViewBag.Title - MiniStock</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewBag.Title · MiniStock</title>
     @Styles.Render("~/Content/css")
-    @Scripts.Render("~/bundles/modernizr")
 </head>
 <body>
-    <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-dark bg-dark">
-        <div class="container">
-            @Html.ActionLink("MiniStock", "Index", "Products", new { area = "" }, new { @class = "navbar-brand" })
-            <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" title="Gezintiyi aç/kapat" aria-controls="navbarSupportedContent"
-                    aria-expanded="false" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse d-sm-inline-flex justify-content-between">
-                <ul class="navbar-nav flex-grow-1">
-                    <li>@Html.ActionLink("Ürünler", "Index", "Products", new { area = "" }, new { @class = "nav-link" })</li>
-                    <li>@Html.ActionLink("Siparişler", "Index", "Orders", new { area = "" }, new { @class = "nav-link" })</li>
-                    <li>@Html.ActionLink("Yeni sipariş", "Create", "Orders", new { area = "" }, new { @class = "nav-link" })</li>
-                </ul>
+    <header class="app-header">
+        <nav class="container app-nav" aria-label="Ana menü">
+            <a class="brand" href="@Url.Action("Index", "Products")"><span class="brand-mark" aria-hidden="true">m.</span>MiniStock<span class="brand-label">STOK & SİPARİŞ</span></a>
+            <div class="nav-links">
+                <a class="@(controller == "Products" ? "active" : "")" href="@Url.Action("Index", "Products")">Ürünler</a>
+                <a class="@(controller == "Orders" ? "active" : "")" href="@Url.Action("Index", "Orders")">Siparişler</a>
             </div>
-        </div>
-    </nav>
-    <div class="container body-content">
-        @RenderBody()
-        <hr />
-        <footer>
-            <p>&copy; @DateTime.Now.Year - MiniStock</p>
-        </footer>
-    </div>
-
+            <a class="btn btn-primary nav-create" href="@Url.Action("Create", "Orders")">+ Yeni sipariş</a>
+        </nav>
+    </header>
+    <main class="container body-content" id="main-content">@RenderBody()</main>
+    <footer class="container app-footer"><span>MiniStock <span class="footer-dot">·</span> Stok ve sipariş yönetimi</span><span>@DateTime.Now.Year</span></footer>
     @Scripts.Render("~/bundles/jquery")
     @Scripts.Render("~/bundles/bootstrap")
     @RenderSection("scripts", required: false)
 </body>
 </html>
-
