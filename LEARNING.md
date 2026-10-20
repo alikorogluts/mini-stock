@@ -1,36 +1,42 @@
 # Öğrenme ve AI kullanım notları
 
-Bu belge doğrulanabilen geliştirme notları ile geliştiricinin kişisel olarak doldurması gereken alanları ayırır. Önceki bilgi düzeyi, kişisel öğrenme kaynakları ve çalışma süreleri AI tarafından tahmin edilmemiştir. Teslimden önce aşağıdaki boş alanları kendi deneyiminizle tamamlayın.
+Bu görevi iki güne yayarak tamamladım. Toplam aktif çalışma sürem yaklaşık 4 saatti; bu süre kronometreyle ölçülmüş kesin bir değer değil, geriye dönük tahminimdir. Mevcut MiniStock projemi geliştirirken Codex'ten destek aldım.
 
-## Önceden bilmediğim konular (geliştirici dolduracak)
+## Üzerinde çalıştığım ve pekiştirdiğim konular
 
-| Konu (3–5 tane seçin) | Görevden önce ne bilmiyordum? | Gerçekte nereden öğrendim? | Kendi cümlemle açıklama |
-|---|---|---|---|
-| EF6 ve DbContext | [doldur] | [doldur] | [doldur] |
-| Code First migrations ve seed | [doldur] | [doldur] | [doldur] |
-| SQL transaction / rollback | [doldur] | [doldur] | [doldur] |
-| AJAX ve AntiForgeryToken | [doldur] | [doldur] | [doldur] |
-| Eşzamanlı stok kontrolü | [doldur] | [doldur] | [doldur] |
+Aşağıdaki başlıklar bu görevde ele aldığım konulardır. Görev öncesindeki bilgi düzeyim için ayrı bir kayıt tutmadığımdan bunların tamamını ilk kez öğrendiğimi iddia etmiyorum.
 
-Önerilen resmi okuma kaynakları (bunları önceden okuduğunuz iddia edilmiyor):
+| Konu | Bu görevde üzerinde çalıştığım nokta | Yararlanılan kaynak / çalışma biçimi |
+|---|---|---|
+| EF6 ve DbContext | Sorguların SQL'e çevrilmesi, nesne değişikliklerinin izlenmesi ve SaveChanges ile kaydedilmesi. Listeleme için AsNoTracking kullanımını inceledim. | Codex açıklamaları; StockDbContext, ProductsController ve mevcut proje kodu. |
+| Code First migrations ve seed | Up ile tabloları oluşturma, Down ile geri alma ve başlangıç ürünlerini ekleme. Seed'in mevcut stokları yeniden başlangıç değerlerine döndürmemesi gerektiğini ele aldım. | Codex desteği; InitialCreate ve Configuration dosyaları; migration/seed test sonuçları. |
+| Transaction ve rollback | Sipariş, sipariş satırları, stoklar ve hareketlerin birlikte kaydedilmesi. İki SaveChanges çağrısının tek açık transaction içinde kalmasının önemini ele aldım. | Codex açıklamaları; OrderService ve kontrollü hata oluşturulan rollback testi. |
+| jQuery AJAX ve AntiForgeryToken | Sayfayı yenilemeden sipariş satırı ekleme/silme ve POST gönderme. Form token'ının isteğe eklenmesini ve sunucuda doğrulanmasını inceledim. | Codex desteği; sipariş Razor görünümü, orders.js ve token'sız HTTP isteği testi. |
+| Eşzamanlılık ve sunucu doğrulaması | Son ürünü iki kişinin aynı anda satın alamaması; SKU benzersizliğinin veritabanında korunması; Türkçe fiyat girişinin sunucuda doğrulanması. | Codex açıklamaları; UPDLOCK/HOLDLOCK kullanılan sorgu, unique index ve eşzamanlılık/decimal testleri. |
+
+Bu açıklamalar AI desteğiyle hazırlanmıştır; testleri ve kod değişikliklerini AI olmadan tek başıma yaptığım anlamına gelmez. Görüşme öncesinde kod akışını kendi başıma açıklayabilecek şekilde tekrar etmem gerekiyor.
+
+Ek çalışma için resmi kaynaklar (tamamını şahsen okuduğuma dair bir iddia değildir):
 
 - [EF6 transactions](https://learn.microsoft.com/en-us/ef/ef6/saving/transactions)
 - [EF6 Code First migrations](https://learn.microsoft.com/en-us/ef/ef6/modeling/code-first/migrations/)
 - [MVC AntiForgeryToken](https://learn.microsoft.com/en-us/aspnet/mvc/overview/security/xsrfcsrf-prevention-in-aspnet-mvc-and-web-pages)
 - [SQL Server table hints](https://learn.microsoft.com/en-us/sql/t-sql/queries/hints-transact-sql-table)
 
-## Harcadığım süre (geliştirici dolduracak)
+## Harcadığım süre
 
-| Bölüm | Gerçek yaklaşık süre |
+**Takvim süresi: 2 gün. Toplam aktif efor: yaklaşık 4 saat.** İki gün boyunca kesintisiz çalışmadım; çalışma bu iki güne yayıldı.
+
+| Bölüm | Süre kaydı |
 |---|---|
-| Ortam kurulumu ve mevcut modeller | [doldur] |
-| Migration / seed | [doldur] |
-| Ürün ekranları | [doldur] |
-| Sipariş / transaction | [doldur] |
-| Test ve hata düzeltme | [doldur] |
-| Dokümantasyon / GitHub | [doldur] |
+| Ortam kurulumu ve mevcut modeller | Toplam süreye dahil; ayrı bölüm süresi kaydedilmedi. |
+| Migration / seed | Toplam süreye dahil; ayrı bölüm süresi kaydedilmedi. |
+| Ürün ekranları | Toplam süreye dahil; ayrı bölüm süresi kaydedilmedi. |
+| Sipariş / transaction | Toplam süreye dahil; ayrı bölüm süresi kaydedilmedi. |
+| Test ve hata düzeltme | Toplam süreye dahil; ayrı bölüm süresi kaydedilmedi. |
+| Dokümantasyon / GitHub | Toplam süreye dahil; ayrı bölüm süresi kaydedilmedi. |
 
-Görevdeki 4–6 saat beklenen efordur; burada gerçekleşmiş süre olarak yazılmamıştır. Davet zamanı ve teslim son tarihi geliştirici tarafından doğrulanmalıdır.
+Bölümler için güvenilir bir dakika dağılımı veremiyorum. Yaklaşık 4 saatlik toplam kendi tahminimdir; görevde belirtilen 4–6 saatlik beklenen eforun ölçülmüş sonuç olarak aktarılması değildir.
 
 ## AI nerede kullanıldı?
 
