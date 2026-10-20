@@ -4,8 +4,8 @@
 
 ## Kurulum
 
-1. Windows üzerinde Visual Studio'nun **ASP.NET ve web geliştirme** iş yükü, .NET Framework 4.8 targeting pack ve SQL Server Express LocalDB gerekir. Geliştirme/test ortamı Visual Studio 2026 Community'dir. `.slnx` açılmayan eski Visual Studio sürümlerinde `MiniStock/MiniStock.csproj` dosyasını doğrudan açabilirsiniz.
-2. Depoyu klonlayın ve `MiniStock.slnx` dosyasını açın. Solution Explorer'da NuGet paketlerini geri yükleyin. Alternatif: `nuget restore MiniStock/packages.config -PackagesDirectory packages`.
+1. Windows üzerinde Visual Studio'nun **ASP.NET ve web geliştirme** iş yükü, .NET Framework 4.8 targeting pack ve SQL Server Express LocalDB gerekir. Geliştirme/test ortamı Visual Studio 2026 Community'dir. Visual Studio 2022 için klasik `MiniStock.sln` dosyası da depoya eklenmiştir; `.sln` ve `.slnx` aynı mevcut projeyi açar.
+2. Depoyu klonlayın ve `MiniStock.sln` dosyasını açın (Visual Studio 2022 için önerilen giriş dosyası). Solution Explorer'da NuGet paketlerini geri yükleyin. Alternatif: `nuget restore MiniStock/packages.config -PackagesDirectory packages`.
 3. `MiniStock/ConnectionStrings.example.config` dosyasını aynı klasörde `ConnectionStrings.config` adıyla kopyalayın. Örnek, Windows kimlik doğrulamalı LocalDB kullanır:
 
    ```xml
@@ -114,4 +114,5 @@ Stored procedure bonusu uygulanmadı; zorunlu işlem akışı ve eşzamanlılık
 ## Git ve sırlar
 
 İlk incelemede bu klasörde `.git` ve geçmiş yoktu; verilen uzak depo boştu. İlk gerçek commit, mevcut kaynakları ve bağlantının dışarı alınmasını kaydetti. Sonraki commit'ler gerçek çalışma aşamalarına aittir; tarih değiştirme veya geçmiş üretme yapılmadı. `bin`, `obj`, `.vs`, `packages`, kişisel ayarlar ve gerçek bağlantı dosyası ignore edilir. Bu yeni geçmişte gerçek bağlantı sırrı bulunmadığı ayrıca kontrol edilir. Başka klasör/depolarda geçmiş sızıntısı olup olmadığı bu kontrolün kapsamı dışındadır.
+
 

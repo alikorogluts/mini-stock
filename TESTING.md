@@ -34,3 +34,7 @@ HTTP testi çalışan IIS Express uygulamasına yapıldı. ASP.NET oturumlu iki 
 ## Tasarım güncellemesi sonrası
 
 Ürün, sipariş, ürün formu ve stok geçmişi Razor ekranları ortak CSS düzenine taşındı. Proje dosyasındaki eksik derleme/içerik girdileri tamamlandı. Razor dahil derleme, LocalDB migration/seed ve 22 işlem kontrolü ile 17 HTTP kontrolü yeniden geçti. Tarayıcıda yeni stil ve sipariş satırı ekleme/silme doğrulandı.
+
+## Klasik solution dosyası
+
+Visual Studio 2022 için MiniStock.sln eklendi. Var olan proje GUID'i ve proje yolu korunarak Debug/Release Any CPU yapılandırmaları tanımlandı. Yeni .sln üzerinden Debug ve Razor derlemesi VS 2026 MSBuild ile başarılı oldu. Bu makinede yalnızca Visual Studio 2026 bulunduğundan VS 2022 arayüzünde açılış testi yapılmadı.
