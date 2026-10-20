@@ -32,6 +32,7 @@ namespace MiniStock.Controllers
             try
             {
                 var id = new OrderService(db).Create(model);
+                TempData["Success"] = "Sipariş #" + id + " başarıyla kaydedildi.";
                 return Json(new { success = true, id, redirectUrl = Url.Action("Index") });
             }
             catch (OrderValidationException ex)
@@ -52,4 +53,5 @@ namespace MiniStock.Controllers
         }
     }
 }
+
 

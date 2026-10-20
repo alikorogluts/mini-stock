@@ -41,12 +41,15 @@ namespace MiniStock.Services
                     order.Total += lineTotal;
                     order.OrderLines.Add(new OrderLine { ProductId = product.Id, Quantity = item.Quantity, UnitPrice = product.Price });
                     product.Stock -= item.Quantity;
-                    db.StockMovements.Add(new StockMovement {
-                        ProductId = product.Id, Change = -item.Quantity,
-                        Reason = "Sipariş", CreatedAt = order.CreatedAt
-                    });
+
                 }
                 db.Orders.Add(order);
+                db.SaveChanges();
+                foreach (var line in order.OrderLines)
+                    db.StockMovements.Add(new StockMovement {
+                        ProductId = line.ProductId, Change = -line.Quantity,
+                        Reason = "Sipariş #" + order.Id, CreatedAt = order.CreatedAt
+                    });
                 db.SaveChanges();
                 transaction.Commit();
                 return order.Id;
@@ -54,4 +57,5 @@ namespace MiniStock.Services
         }
     }
 }
+
 
