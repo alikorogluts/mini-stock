@@ -1,0 +1,79 @@
+﻿@model MiniStock.ViewModels.ProductListViewModel
+
+@{
+    ViewBag.Title = "Ürünler";
+}
+
+<h2>Ürünler</h2>
+
+@using (Html.BeginForm("Index", "Products", FormMethod.Get))
+{
+    <div class="mb-3">
+        <label for="search">Ürün adına göre ara</label>
+
+        <input type="text"
+               id="search"
+               name="search"
+               value="@Model.Search"
+               maxlength="100"
+               class="form-control" />
+
+        <button type="submit" class="btn btn-primary mt-2">
+            Ara
+        </button>
+
+        @Html.ActionLink("Temizle", "Index", null,
+                 new { @class = "btn btn-secondary mt-2" })
+    </div>
+}
+
+<p>Toplam @Model.TotalCount ürün</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Ürün adı</th>
+            <th>SKU</th>
+            <th>Fiyat</th>
+            <th>Stok</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model.Products.Count == 0)
+        {
+            <tr>
+                <td colspan="4">Ürün bulunamadı.</td>
+            </tr>
+        }
+        else
+        {
+            foreach (var product in Model.Products)
+            {
+                <tr>
+                    <td>@product.Name</td>
+                    <td>@product.Sku</td>
+                    <td>@product.Price.ToString("N2") TL</td>
+                    <td>@product.Stock</td>
+                </tr>
+            }
+        }
+    </tbody>
+</table>
+
+<div>
+    @if (Model.Page > 1)
+    {
+        @Html.ActionLink("Önceki", "Index",
+                 new { search = Model.Search, page = Model.Page - 1 },
+                 new { @class = "btn btn-outline-primary" })
+    }
+
+    <span>Sayfa @Model.Page / @Model.TotalPages</span>
+
+    @if (Model.Page < Model.TotalPages)
+    {
+        @Html.ActionLink("Sonraki", "Index",
+                 new { search = Model.Search, page = Model.Page + 1 },
+                 new { @class = "btn btn-outline-primary" })
+    }
+</div>
