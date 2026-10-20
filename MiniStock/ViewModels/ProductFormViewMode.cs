@@ -1,10 +1,11 @@
-﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations;
 using MiniStock.Models;
 
 namespace MiniStock.ViewModels
 {
     public class ProductFormViewModel
     {
+        public int OriginalStock { get; set; }
         [Required(ErrorMessage = "Ürün adı zorunludur.")]
         [StringLength(100)]
         [Display(Name = "Ürün adı")]

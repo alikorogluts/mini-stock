@@ -1,0 +1,23 @@
+@model System.Collections.Generic.List<MiniStock.Models.Product>
+@{ ViewBag.Title = "Yeni sipariş"; }
+<h2>Yeni sipariş</h2>
+<p>Fiyat ve toplam kaydetme anında sunucuda hesaplanır. Aynı ürünü tek satırda giriniz.</p>
+<form id="order-form" method="post" action="@Url.Action("Create")">
+    @Html.AntiForgeryToken()
+    <label for="customer">Müşteri adı</label>
+    <input id="customer" name="CustomerName" class="form-control mb-3" required maxlength="100" />
+    <div id="lines"></div>
+    <button type="button" id="add-line" class="btn btn-secondary">Satır ekle</button>
+    <button type="submit" id="save-order" class="btn btn-primary">Siparişi kaydet</button>
+    <p id="order-error" class="text-danger mt-3" role="alert"></p>
+</form>
+<template id="line-template">
+    <div class="order-line row g-2 mb-3">
+        <div class="col"><label>Ürün<select class="product form-select" required><option value="">Ürün seçiniz</option>
+        @foreach (var p in Model) { <option value="@p.Id">@p.Name — @p.Price.ToString("N2") TL (Stok: @p.Stock)</option> }
+        </select></label></div>
+        <div class="col"><label>Adet<input type="number" class="quantity form-control" min="1" max="2147483647" value="1" required /></label></div>
+        <div class="col-auto"><button type="button" class="remove-line btn btn-outline-danger">Sil</button></div>
+    </div>
+</template>
+@section scripts { <script src="@Url.Content("~/Scripts/orders.js")"></script> }

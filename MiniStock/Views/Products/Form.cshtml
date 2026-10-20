@@ -1,0 +1,15 @@
+@model MiniStock.ViewModels.ProductFormViewModel
+@{ ViewBag.Title = "Ürün formu"; }
+<h2>@ViewBag.Title</h2>
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(m => m.OriginalStock)
+    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+    <div class="mb-3">@Html.LabelFor(m => m.Name) @Html.TextBoxFor(m => m.Name, new { @class = "form-control", maxlength = "100" }) @Html.ValidationMessageFor(m => m.Name, "", new { @class = "text-danger" })</div>
+    <div class="mb-3">@Html.LabelFor(m => m.Sku) @Html.TextBoxFor(m => m.Sku, new { @class = "form-control", maxlength = "50" }) @Html.ValidationMessageFor(m => m.Sku, "", new { @class = "text-danger" })</div>
+    <div class="mb-3">@Html.LabelFor(m => m.Price) @Html.TextBoxFor(m => m.Price, new { @class = "form-control", inputmode = "decimal" }) @Html.ValidationMessageFor(m => m.Price, "", new { @class = "text-danger" }) <small>Örnek: 12,50 (en fazla iki ondalık basamak)</small></div>
+    <div class="mb-3">@Html.LabelFor(m => m.Stock) @Html.TextBoxFor(m => m.Stock, new { @class = "form-control", type = "number", min = "0" }) @Html.ValidationMessageFor(m => m.Stock, "", new { @class = "text-danger" })</div>
+    <button class="btn btn-primary" type="submit">Kaydet</button>
+    @Html.ActionLink("Vazgeç", "Index", null, new { @class = "btn btn-secondary" })
+}

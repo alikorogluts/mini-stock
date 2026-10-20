@@ -1,0 +1,8 @@
+@model System.Collections.Generic.List<MiniStock.Models.StockMovement>
+@{ ViewBag.Title = "Stok hareketleri"; }
+<h2>@ViewBag.ProductName — stok hareketleri</h2>
+<table class="table"><thead><tr><th>Tarih (UTC)</th><th>Değişim</th><th>Neden</th></tr></thead><tbody>
+@foreach (var item in Model) { <tr><td>@item.CreatedAt.ToString("dd.MM.yyyy HH:mm:ss")</td><td>@item.Change</td><td>@item.Reason</td></tr> }
+</tbody></table>
+@if (Model.Count == 0) { <p>Henüz stok hareketi yok.</p> }
+@Html.ActionLink("Ürünlere dön", "Index")
