@@ -1,8 +1,8 @@
 @model System.Collections.Generic.List<MiniStock.Models.StockMovement>
 @{ ViewBag.Title = "Stok hareketleri"; }
-<h2>@ViewBag.ProductName — stok hareketleri</h2>
-<table class="table"><thead><tr><th>Tarih (UTC)</th><th>Değişim</th><th>Neden</th></tr></thead><tbody>
-@foreach (var item in Model) { <tr><td>@item.CreatedAt.ToString("dd.MM.yyyy HH:mm:ss")</td><td>@item.Change</td><td>@item.Reason</td></tr> }
-</tbody></table>
-@if (Model.Count == 0) { <p>Henüz stok hareketi yok.</p> }
-@Html.ActionLink("Ürünlere dön", "Index")
+@Html.ActionLink("← Ürünlere dön", "Index", null, new { @class = "back-link" })
+<div class="page-heading"><div><p class="eyebrow">HAREKET GEÇMİŞİ</p><h1>@ViewBag.ProductName</h1><p class="subtitle">Siparişlere bağlı stok değişimlerini inceleyin.</p></div></div>
+<section class="panel"><div class="table-responsive"><table class="table"><thead><tr><th>Tarih (UTC)</th><th>Açıklama</th><th class="text-end">Stok değişimi</th></tr></thead><tbody>
+@if (Model.Count == 0) { <tr><td colspan="3" class="empty-state">Henüz stok hareketi yok. Bu ürünle sipariş oluşturulduğunda hareketler burada görünür.</td></tr> }
+@foreach (var item in Model) { <tr><td>@item.CreatedAt.ToString("dd.MM.yyyy HH:mm:ss")</td><td class="product-name">@item.Reason</td><td class="text-end"><span class="stock-badge stock-low">@item.Change adet</span></td></tr> }
+</tbody></table></div></section>

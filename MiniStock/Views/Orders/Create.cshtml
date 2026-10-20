@@ -1,23 +1,25 @@
 @model System.Collections.Generic.List<MiniStock.Models.Product>
 @{ ViewBag.Title = "Yeni sipariş"; }
-<h2>Yeni sipariş</h2>
-<p>Fiyat ve toplam kaydetme anında sunucuda hesaplanır. Aynı ürünü tek satırda giriniz.</p>
+@Html.ActionLink("← Siparişlere dön", "Index", null, new { @class = "back-link" })
+<div class="page-heading"><div><p class="eyebrow">SATIŞ YÖNETİMİ</p><h1>Yeni sipariş</h1><p class="subtitle">Müşterinizi girin, ürünleri seçin ve siparişi tamamlayın.</p></div></div>
+<div class="form-grid"><section class="panel"><div class="panel-heading"><h2>Sipariş bilgileri</h2><p>Müşteri adı ve en az bir ürün satırı gereklidir.</p></div><div class="panel-body">
 <form id="order-form" method="post" action="@Url.Action("Create")">
     @Html.AntiForgeryToken()
-    <label for="customer">Müşteri adı</label>
-    <input id="customer" name="CustomerName" class="form-control mb-3" required maxlength="100" />
+    <label for="customer">Müşteri adı</label><input id="customer" name="CustomerName" class="form-control" required maxlength="100" placeholder="Kişi veya işletme adı" autocomplete="organization" />
+    <h2 class="section-gap">Ürünler</h2>
     <div id="lines"></div>
-    <button type="button" id="add-line" class="btn btn-secondary">Satır ekle</button>
-    <button type="submit" id="save-order" class="btn btn-primary">Siparişi kaydet</button>
-    <p id="order-error" class="text-danger mt-3" role="alert"></p>
+    <div class="line-actions"><button type="button" id="add-line" class="btn btn-secondary">+ Satır ekle</button></div>
+    <p id="order-error" class="text-danger order-error mt-3" role="alert"></p>
+    <div class="form-actions"><button type="submit" id="save-order" class="btn btn-primary">Siparişi ver</button>@Html.ActionLink("Vazgeç", "Index", null, new { @class = "btn btn-secondary" })</div>
 </form>
+</div></section><aside class="note-panel"><h2>Sipariş vermeden önce</h2><p>Her ürünü bir kez ekleyin. Daha fazla adet için aynı satırdaki miktarı artırın.</p><p>Fiyat ve stok bilgisi sipariş kaydedilirken tekrar kontrol edilir. Bir ürünün stoğu yetmezse siparişin tamamı kaydedilmez.</p><p>Sipariş numaranız kayıttan sonra ekranda gösterilir.</p></aside></div>
 <template id="line-template">
-    <div class="order-line row g-2 mb-3">
-        <div class="col"><label>Ürün<select class="product form-select" required><option value="">Ürün seçiniz</option>
+    <div class="order-line">
+        <div><label>Ürün<select class="product form-select" required><option value="">Ürün seçiniz</option>
         @foreach (var p in Model) { <option value="@p.Id">@p.Name — @p.Price.ToString("N2") TL (Stok: @p.Stock)</option> }
         </select></label></div>
-        <div class="col"><label>Adet<input type="number" class="quantity form-control" min="1" max="2147483647" value="1" required /></label></div>
-        <div class="col-auto"><button type="button" class="remove-line btn btn-outline-danger">Sil</button></div>
+        <div><label>Adet<input type="number" class="quantity form-control" min="1" max="2147483647" value="1" required /></label></div>
+        <button type="button" class="remove-line btn btn-outline-danger" aria-label="Ürün satırını sil">Sil</button>
     </div>
 </template>
 @section scripts { <script src="@Url.Content("~/Scripts/orders.js")"></script> }

@@ -1,15 +1,18 @@
 @model MiniStock.ViewModels.ProductFormViewModel
-@{ ViewBag.Title = "Ürün formu"; }
-<h2>@ViewBag.Title</h2>
-@using (Html.BeginForm())
-{
+@{ var editing = ViewContext.RouteData.Values["action"].ToString() == "Edit"; ViewBag.Title = editing ? "Ürünü düzenle" : "Yeni ürün"; }
+@Html.ActionLink("← Ürünlere dön", "Index", null, new { @class = "back-link" })
+<div class="page-heading"><div><p class="eyebrow">ENVANTER</p><h1>@ViewBag.Title</h1><p class="subtitle">Ürün bilgilerini, satış fiyatını ve stok miktarını belirleyin.</p></div></div>
+<div class="form-grid"><section class="panel"><div class="panel-heading"><h2>Ürün bilgileri</h2><p>Tüm alanların doldurulması zorunludur.</p></div><div class="panel-body">
+@using (Html.BeginForm()) {
     @Html.AntiForgeryToken()
     @Html.HiddenFor(m => m.OriginalStock)
     @Html.ValidationSummary(true, "", new { @class = "text-danger" })
-    <div class="mb-3">@Html.LabelFor(m => m.Name) @Html.TextBoxFor(m => m.Name, new { @class = "form-control", maxlength = "100" }) @Html.ValidationMessageFor(m => m.Name, "", new { @class = "text-danger" })</div>
-    <div class="mb-3">@Html.LabelFor(m => m.Sku) @Html.TextBoxFor(m => m.Sku, new { @class = "form-control", maxlength = "50" }) @Html.ValidationMessageFor(m => m.Sku, "", new { @class = "text-danger" })</div>
-    <div class="mb-3">@Html.LabelFor(m => m.Price) @Html.TextBoxFor(m => m.Price, new { @class = "form-control", inputmode = "decimal" }) @Html.ValidationMessageFor(m => m.Price, "", new { @class = "text-danger" }) <small>Örnek: 12,50 (en fazla iki ondalık basamak)</small></div>
-    <div class="mb-3">@Html.LabelFor(m => m.Stock) @Html.TextBoxFor(m => m.Stock, new { @class = "form-control", type = "number", min = "0" }) @Html.ValidationMessageFor(m => m.Stock, "", new { @class = "text-danger" })</div>
-    <button class="btn btn-primary" type="submit">Kaydet</button>
-    @Html.ActionLink("Vazgeç", "Index", null, new { @class = "btn btn-secondary" })
+    <div class="form-fields">
+        <div class="full-width">@Html.LabelFor(m => m.Name) @Html.TextBoxFor(m => m.Name, new { @class = "form-control", maxlength = "100", placeholder = "Örn. Çizgili defter" }) @Html.ValidationMessageFor(m => m.Name, "", new { @class = "text-danger" })</div>
+        <div class="full-width">@Html.LabelFor(m => m.Sku) @Html.TextBoxFor(m => m.Sku, new { @class = "form-control", maxlength = "50", placeholder = "Örn. DFT-002" }) @Html.ValidationMessageFor(m => m.Sku, "", new { @class = "text-danger" })<p class="field-help">Her ürün için benzersiz bir ürün kodu kullanın.</p></div>
+        <div>@Html.LabelFor(m => m.Price) <div class="input-group">@Html.TextBoxFor(m => m.Price, new { @class = "form-control", inputmode = "decimal" })<span class="input-group-text">TL</span></div>@Html.ValidationMessageFor(m => m.Price, "", new { @class = "text-danger" })<p class="field-help">Örnek: 12,50 · En fazla iki ondalık basamak.</p></div>
+        <div>@Html.LabelFor(m => m.Stock) @Html.TextBoxFor(m => m.Stock, new { @class = "form-control", type = "number", min = "0" }) @Html.ValidationMessageFor(m => m.Stock, "", new { @class = "text-danger" })<p class="field-help">Depodaki kullanılabilir adet.</p></div>
+    </div>
+    <div class="form-actions"><button class="btn btn-primary" type="submit">@(editing ? "Değişiklikleri kaydet" : "Ürünü kaydet")</button>@Html.ActionLink("Vazgeç", "Index", null, new { @class = "btn btn-secondary" })</div>
 }
+</div></section><aside class="note-panel"><h2>Küçük bir hatırlatma</h2><p>SKU, ürününüzü diğer ürünlerden ayıran koddur. Aynı kodu başka bir üründe kullanamazsınız.</p><p>Stok miktarını 0 yapabilirsiniz. Stoğu tükenen ürünler listede görünmeye devam eder.</p></aside></div>

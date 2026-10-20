@@ -64,3 +64,5 @@ Mevcut çözümü inceleme, eksik ürün CRUD ekranları, sunucu decimal doğrul
 **SKU benzersizliği:** Ön sorgu kullanıcıya erken hata verir, unique index ise iki isteğin aynı anda geçmesi durumunda kesin güvence sağlar. Duplicate key hatası alan hatasına çevrilir.
 
 Kendi başıma açıklama provası: `OrdersController.Create` → `OrderService.Create` → kilitli ürün sorgusu → fiyat/stok kontrolü → ilk SaveChanges → hareketler → ikinci SaveChanges → Commit. Ardından `Tests` klasöründeki rollback ve eşzamanlılık testlerini okuyup her assertion'ın neden gerekli olduğunu anlatmalıyım.
+
+- Tasarım iyileştirmesi sırasında yeni derlemede proje dosyasının sipariş sınıfları ve decimal binder için Compile girdilerini içermediği görüldü. Kayıtlar eklendi; Razor derlemesi, 22 LocalDB ve 17 HTTP kontrolü yeniden başarılı çalıştı. Yeni CSS için sürümlü dosya adresi kullanılarak tarayıcının eski stili göstermesi giderildi.

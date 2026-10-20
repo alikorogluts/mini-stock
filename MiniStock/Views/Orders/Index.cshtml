@@ -1,10 +1,8 @@
 @model System.Collections.Generic.List<MiniStock.ViewModels.OrderListItemViewModel>
 @{ ViewBag.Title = "Siparişler"; }
-<h2>Siparişler</h2>
+<div class="page-heading"><div><p class="eyebrow">SATIŞ YÖNETİMİ</p><h1>Siparişler</h1><p class="subtitle">Kaydedilen siparişleri, müşterileri ve tutarları görüntüleyin.</p></div>@Html.ActionLink("+ Yeni sipariş", "Create", null, new { @class = "btn btn-primary" })</div>
 @if (TempData["Success"] != null) { <p class="alert alert-success" role="status">@TempData["Success"]</p> }
-@Html.ActionLink("Yeni sipariş", "Create", null, new { @class = "btn btn-primary" })
-<table class="table"><thead><tr><th>No</th><th>Müşteri</th><th>Tarih (UTC)</th><th>Satır sayısı</th><th>Toplam</th></tr></thead><tbody>
-@foreach (var order in Model) { <tr><td>@order.Id</td><td>@order.CustomerName</td><td>@order.CreatedAt.ToString("dd.MM.yyyy HH:mm:ss")</td><td>@order.LineCount</td><td>@order.Total.ToString("N2") TL</td></tr> }
-</tbody></table>
-@if (Model.Count == 0) { <p>Henüz sipariş yok.</p> }
-
+<section class="panel"><div class="panel-heading"><h2>Tüm siparişler</h2><p>@Model.Count kayıt · En yeni sipariş önce gösterilir.</p></div><div class="table-responsive"><table class="table"><thead><tr><th>Sipariş</th><th>Müşteri</th><th>Tarih (UTC)</th><th class="text-center">Satır sayısı</th><th class="text-end">Toplam tutar</th></tr></thead><tbody>
+@if (Model.Count == 0) { <tr><td colspan="5" class="empty-state">Henüz sipariş yok. İlk siparişinizi oluşturmak için “Yeni sipariş” düğmesini kullanın.</td></tr> }
+@foreach (var o in Model) { <tr><td class="product-name">#@o.Id</td><td>@o.CustomerName</td><td>@o.CreatedAt.ToString("dd.MM.yyyy HH:mm")</td><td class="text-center">@o.LineCount</td><td class="money text-end">@o.Total.ToString("N2") <small>TL</small></td></tr> }
+</tbody></table></div></section>

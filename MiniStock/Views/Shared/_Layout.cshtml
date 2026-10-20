@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@ViewBag.Title · MiniStock</title>
     @Styles.Render("~/Content/css")
+    <link rel="stylesheet" href="@Url.Content("~/Content/Site.css?v=2")" />
 </head>
 <body>
     <header class="app-header">
@@ -25,3 +26,4 @@
     @RenderSection("scripts", required: false)
 </body>
 </html>
+

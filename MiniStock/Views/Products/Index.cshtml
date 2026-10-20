@@ -1,80 +1,21 @@
 @model MiniStock.ViewModels.ProductListViewModel
-
-@{
-    ViewBag.Title = "Ürünler";
-}
-
-<h2>Ürünler</h2>
-@Html.ActionLink("Ürün ekle", "Create", null, new { @class = "btn btn-primary mb-3" })
-
-@using (Html.BeginForm("Index", "Products", FormMethod.Get))
+@{ ViewBag.Title = "Ürünler"; }
+<div class="page-heading"><div><p class="eyebrow">ENVANTER</p><h1>Ürünler</h1><p class="subtitle">Ürünlerinizi ve güncel stok durumunu tek yerden takip edin.</p></div>@Html.ActionLink("+ Ürün ekle", "Create", null, new { @class = "btn btn-primary" })</div>
+<section class="panel" aria-label="Ürün listesi">
+@using (Html.BeginForm("Index", "Products", FormMethod.Get, new { @class = "search-bar" }))
 {
-    <div class="mb-3">
-        <label for="search">Ürün adına göre ara</label>
-
-        <input type="text"
-               id="search"
-               name="search"
-               value="@Model.Search"
-               maxlength="100"
-               class="form-control" />
-
-        <button type="submit" class="btn btn-primary mt-2">
-            Ara
-        </button>
-
-        @Html.ActionLink("Temizle", "Index", null,
-                 new { @class = "btn btn-secondary mt-2" })
-    </div>
+    <div class="search-field"><label for="search">Ürün ara</label><input type="search" id="search" name="search" value="@Model.Search" maxlength="100" class="form-control" placeholder="Ürün adı yazın…" /></div>
+    <button type="submit" class="btn btn-primary">Ara</button>
+    if (!string.IsNullOrEmpty(Model.Search)) { @Html.ActionLink("Temizle", "Index", null, new { @class = "btn btn-secondary" }) }
+    <span class="result-count">@Model.TotalCount ürün bulundu</span>
 }
-
-<p>Toplam @Model.TotalCount ürün</p>
-
-<table class="table table-striped">
-    <thead>
-        <tr>
-            <th>Ürün adı</th>
-            <th>SKU</th>
-            <th>Fiyat</th>
-            <th>Stok</th><th>İşlemler</th>
-        </tr>
-    </thead>
-    <tbody>
-        @if (Model.Products.Count == 0)
-        {
-            <tr>
-                <td colspan="5">Ürün bulunamadı.</td>
-            </tr>
-        }
-        else
-        {
-            foreach (var product in Model.Products)
-            {
-                <tr>
-                    <td>@product.Name</td>
-                    <td>@product.Sku</td>
-                    <td>@product.Price.ToString("N2") TL</td>
-                    <td>@product.Stock</td><td>@Html.ActionLink("Düzenle", "Edit", new { id = product.Id }) | @Html.ActionLink("Hareketler", "History", new { id = product.Id })</td>
-                </tr>
-            }
-        }
-    </tbody>
-</table>
-
-<div>
-    @if (Model.Page > 1)
-    {
-        @Html.ActionLink("Önceki", "Index",
-                 new { search = Model.Search, page = Model.Page - 1 },
-                 new { @class = "btn btn-outline-primary" })
-    }
-
-    <span>Sayfa @Model.Page / @Model.TotalPages</span>
-
-    @if (Model.Page < Model.TotalPages)
-    {
-        @Html.ActionLink("Sonraki", "Index",
-                 new { search = Model.Search, page = Model.Page + 1 },
-                 new { @class = "btn btn-outline-primary" })
-    }
-</div>
+<div class="table-responsive"><table class="table"><thead><tr><th>Ürün adı</th><th>SKU</th><th class="text-end">Birim fiyat</th><th>Stok durumu</th><th class="text-end">İşlemler</th></tr></thead><tbody>
+@if (Model.Products.Count == 0) { <tr><td colspan="5" class="empty-state">Ürün bulunamadı. Aramanızı değiştirin veya yeni bir ürün ekleyin.</td></tr> }
+@foreach (var p in Model.Products) {
+    <tr><td class="product-name">@p.Name</td><td class="sku">@p.Sku</td><td class="money text-end">@p.Price.ToString("N2") <small>TL</small></td><td><span class="stock-badge @(p.Stock == 0 ? "stock-empty" : p.Stock <= 5 ? "stock-low" : "")">@(p.Stock == 0 ? "Tükendi" : p.Stock + " adet")</span></td><td class="row-actions text-end">@Html.ActionLink("Düzenle", "Edit", new { id = p.Id })@Html.ActionLink("Hareketler", "History", new { id = p.Id })</td></tr>
+}
+</tbody></table></div>
+<div class="pagination-bar"><span>Sayfa <strong>@Model.Page</strong> / @Model.TotalPages</span><div class="pagination-actions">
+@if (Model.Page > 1) { @Html.ActionLink("← Önceki", "Index", new { search = Model.Search, page = Model.Page - 1 }, new { @class = "btn btn-secondary" }) }
+@if (Model.Page < Model.TotalPages) { @Html.ActionLink("Sonraki →", "Index", new { search = Model.Search, page = Model.Page + 1 }, new { @class = "btn btn-secondary" }) }
+</div></div></section>

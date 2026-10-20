@@ -30,3 +30,7 @@ Testlerdeki kontrollü ürünler/siparişler ve yalnızca test için oluşturula
 HTTP testi çalışan IIS Express uygulamasına yapıldı. ASP.NET oturumlu iki tarayıcıyla gerçek kullanıcı tıklaması üzerinden son ürün yarışı yapılmadı; aynı sunucu iş akışı iki ayrı DbContext/SQL bağlantısı üzerinde paralel test edildi. İki gerçek HTTP isteğiyle SKU yarışı ayrıca test edildi. Stored procedure bonusu test edilmedi, çünkü uygulanmadı.
 
 İlk SQL test koşusu test kodundaki LINQ çeviri hatası nedeniyle başarısızdı; düzeltme sonrası tüm kontroller yeniden çalıştırıldı. Sonradan eklenen rollback hata enjeksiyonu LocalDB'de çalıştırıldı; uzak SQL için 20 kontrol sonucu, LocalDB için 22 kontrol sonucu ayrı raporlanmıştır.
+
+## Tasarım güncellemesi sonrası
+
+Ürün, sipariş, ürün formu ve stok geçmişi Razor ekranları ortak CSS düzenine taşındı. Proje dosyasındaki eksik derleme/içerik girdileri tamamlandı. Razor dahil derleme, LocalDB migration/seed ve 22 işlem kontrolü ile 17 HTTP kontrolü yeniden geçti. Tarayıcıda yeni stil ve sipariş satırı ekleme/silme doğrulandı.
