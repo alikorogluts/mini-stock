@@ -54,11 +54,28 @@ try {
     $cmd.Parameters.AddWithValue('@sku',$sku) | Out-Null
     Assert ($cmd.ExecuteScalar() -eq 1) 'concurrent SKU creates one product with Turkish decimal 12,50'
     Assert (($a -match 'field-validation-error') -xor ($b -match 'field-validation-error')) 'concurrent SKU loser shows field error'
+    for ($i=0; $i -lt 12; $i++) {
+        $cmd=$sql.CreateCommand()
+        $cmd.CommandText='INSERT dbo.Products(Name,Sku,Price,Stock) VALUES(@name,@sku,10,0)'
+        $cmd.Parameters.AddWithValue('@name',$sku+'-pagination') | Out-Null
+        $cmd.Parameters.AddWithValue('@sku',$sku+'-'+$i) | Out-Null
+        $cmd.ExecuteNonQuery() | Out-Null
+    }
+    $query=[uri]::EscapeDataString($sku+'-pagination')
+    $page1=Invoke-WebRequest "$BaseUrl/Products?search=$query&page=1"
+    $page2=Invoke-WebRequest "$BaseUrl/Products?search=$query&page=2"
+    $rows1=[regex]::Matches([regex]::Match($page1.Content,'(?s)<tbody>(.*?)</tbody>').Groups[1].Value,'<tr>').Count
+    $rows2=[regex]::Matches([regex]::Match($page2.Content,'(?s)<tbody>(.*?)</tbody>').Groups[1].Value,'<tr>').Count
+    Assert ($rows1 -eq 10 -and $rows2 -eq 2) 'search and pagination 10 + 2 rows'
+    $again=Invoke-WebRequest "$BaseUrl/Products?search=$query&page=1"
+    Assert ([regex]::Match($again.Content,'(?s)<tbody>(.*?)</tbody>').Value -eq [regex]::Match($page1.Content,'(?s)<tbody>(.*?)</tbody>').Value) 'stable same-name product ordering'
 } finally {
     $cmd=$sql.CreateCommand()
-    $cmd.CommandText='DELETE FROM dbo.Products WHERE Sku=@sku'
+    $cmd.CommandText='DELETE FROM dbo.Products WHERE Sku=@sku OR Name=@name'
     $cmd.Parameters.AddWithValue('@sku',$sku) | Out-Null
+    $cmd.Parameters.AddWithValue('@name',$sku+'-pagination') | Out-Null
     $cmd.ExecuteNonQuery() | Out-Null
     if ($client) { $client.Dispose() }
     $sql.Dispose()
 }
+
