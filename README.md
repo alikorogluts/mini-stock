@@ -2,6 +2,18 @@
 
 .NET Framework 4.8, ASP.NET MVC 5.2.9 ve Entity Framework 6.5.1 ile küçük stok/sipariş uygulaması. Razor, jQuery 3.7 ve Bootstrap kullanır. Mevcut proje geliştirilmiştir; yeni bir uygulama iskeleti kurulmamıştır.
 
+## Uygulama ekranları
+
+Orijinal ASP.NET MVC 5 Razor ürün ve sipariş listeleme görünümleri, aynı CSS dosyaları ve sentetik örnek kayıtlarla yerel .NET 10 uyumluluk önizlemesinde çalıştırılmıştır. Görüntüler gerçek kaynak tasarımını gösterir; Windows MVC 5 uygulaması ve SQL Server işlemleri bu önizlemede test edilmemiştir. Depodaki .NET Framework 4.8 kaynakları aynen korunur.
+
+**Ürün listesi**
+
+[![MiniStock ürün listesi](docs/screenshots/products.jpg)](docs/screenshots/products.jpg)
+
+**Sipariş listesi**
+
+[![MiniStock sipariş listesi](docs/screenshots/orders.jpg)](docs/screenshots/orders.jpg)
+
 ## Kurulum
 
 1. Windows üzerinde Visual Studio'nun **ASP.NET ve web geliştirme** iş yükü, .NET Framework 4.8 targeting pack ve SQL Server Express LocalDB gerekir. Geliştirme/test ortamı Visual Studio 2026 Community'dir. Visual Studio 2022 için klasik `MiniStock.sln` dosyası da depoya eklenmiştir; `.sln` ve `.slnx` aynı mevcut projeyi açar.
